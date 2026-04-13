@@ -1,0 +1,22 @@
+# ETL Pipeline Configuration
+
+extract:
+  source_directory: "data/raw"
+  file_pattern: "*.csv"
+  encoding: "utf-8"
+  delimiter: ","
+
+transform:
+  drop_duplicates: true
+  handle_missing: "drop"  # options: "drop", "fill", "ignore"
+  columns_to_keep: []  # empty means keep all
+
+load:
+  output_directory: "data/output"
+  output_format: "csv"  # options: "csv", "json", "parquet"
+  include_timestamp: true
+
+logging:
+  level: "INFO"
+  log_file: "logs/etl_pipeline.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
